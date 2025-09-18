@@ -1,0 +1,33 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Edit Post - Mini Blog{% endblock %}
+
+{% block content %}
+<article style="max-width: 800px; margin: 1rem auto;">
+  <h2 style="margin:0 0 12px;">Edit Post</h2>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div>
+      <label for="title">Title</label>
+      <input id="title" type="text" name="title"
+             value="{{ title|default:post.title|default:'' }}" required />
+    </div>
+
+    <div>
+      <label for="content">Content</label>
+      <textarea id="content" name="content" rows="8" required>{{ content|default:post.content|default:'' }}</textarea>
+    </div>
+
+    <div>
+      <label for="author">Author</label>
+      <input id="author" type="text" name="author"
+             value="{{ author|default:post.author|default:'anonymous' }}" required />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Update</button>
+    <a class="btn" href="{% url 'blog:post_detail' post.id %}" style="margin-left:.5rem;">Cancel</a>
+  </form>
+</article>
+{% endblock %}
